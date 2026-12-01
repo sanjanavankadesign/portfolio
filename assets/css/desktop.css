@@ -392,3 +392,24 @@ body {
     .logo3d { left: 50%; top: 45%; }
     .w-about { left: 136px; top: auto; bottom: 64px; }
 }
+
+/* ==========================================================================
+   Readability pass: plain base first, pink only where something should pop
+   ========================================================================== */
+:root { --pink: #C2257F; --pink-deep: #8E1A5C; --mute: #5E5370; --ink-soft: #3F3550; }
+.win { background: #fff; }
+.w-about__role, .proj__cta, .colophon h3, .kicker { color: #B01F72; }
+.proj__cta { font: 600 12px var(--font-mono); letter-spacing: .04em; }
+.b98 { font-size: 11px; }
+.tb__title { font-size: 11px; }
+/* desktop icon labels: dark pill so they read on any part of the wallpaper */
+.icon span:last-child { background: rgba(32, 21, 42, .66); color: #fff; text-shadow: none; padding: 2px 7px; border-radius: 4px; }
+.icon:hover span:last-child { background: var(--pink); }
+/* primary pink buttons: solid enough for white text */
+.b98--pink {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, .08) 48%, rgba(255, 255, 255, 0) 52%),
+        linear-gradient(180deg, #CC2F86, #A51C6C);
+}
+@media (min-width: 1101px) { .w-about { width: 490px; } }
+.w-about__btns .b98 { padding: 12px 14px; }

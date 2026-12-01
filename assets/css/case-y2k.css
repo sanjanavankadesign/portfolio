@@ -308,3 +308,45 @@ footer#contact a.bg-stickypink,
 .cs-colophon strong { font-weight: 600; color: var(--ink); }
 .cs-colophon a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(224, 71, 159, .45); text-underline-offset: 3px; }
 .cs-colophon a:hover { color: var(--pink); }
+
+/* ==========================================================================
+   Readability pass: plain base first, pink only where something should pop
+   ========================================================================== */
+:root { --pink: #C2257F; --pink-deep: #8E1A5C; --mute: #5E5370; --ink-soft: #3F3550; }
+.cs-win { background: #fff; }
+/* body copy: 12px Tailwind text-xs paragraphs were too small to read comfortably */
+.cs-win p.text-xs, .cs-win li.text-xs, .cs-win dd, .cs-win .text-xs > li, .cs-win ul.text-xs li { font-size: 14px !important; line-height: 1.65 !important; }
+.cs-win .text-slate-500, .cs-win .text-slate-600, .cs-win .text-slate-700 { color: var(--ink-soft) !important; }
+/* accent text darkened to pass contrast */
+.text-stickypink, .cs-win .text-stickypink { color: #B01F72 !important; }
+.cs-win .text-emerald-500, .cs-win .text-emerald-600, .cs-win .text-emerald-700 { color: #12704A !important; }
+.cs-win .text-stickyblue, .cs-win .text-blue-500, .cs-win .text-blue-600 { color: #1F5C9E !important; }
+.cs-win .text-stickyyellow, .cs-win .text-amber-500, .cs-win .text-amber-600 { color: #5B3CC4 !important; }
+.cs-addr a, .cs-finals__head a { color: #B01F72; }
+/* primary buttons: solid enough for white text */
+body > header a[href*="Resume.pdf"].hidden,
+footer#contact a.bg-stickypink,
+.cs-win a[href^="case-study-"].bg-stickypink {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, .08) 48%, rgba(255, 255, 255, 0) 52%),
+        linear-gradient(180deg, #CC2F86, #A51C6C) !important;
+    color: #fff !important;
+}
+
+/* Ideas that didn't make it */
+.drops { margin-top: 8px; padding: 24px; border-radius: 10px; background: #FBFAFD; border: 1px solid var(--edge-soft); }
+.drops__kicker { font: 600 12px 'Geist Mono', monospace; letter-spacing: .08em; color: #B01F72; }
+.drops h3 { font-family: 'Michroma', sans-serif; font-size: 20px; color: var(--ink); margin: 6px 0 8px; }
+.drops__intro { font-size: 15px; line-height: 1.6; color: var(--ink-soft); max-width: 60ch; margin-bottom: 18px; }
+.drops__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.drop { margin: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--edge-soft); border-radius: 8px; overflow: hidden; }
+.drop img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--edge-soft); filter: grayscale(.35); cursor: zoom-in; }
+.drop figcaption { padding: 14px 16px 16px; display: grid; gap: 8px; }
+.drop figcaption p { font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+.drop figcaption b { color: var(--ink); font-weight: 600; }
+.drop__what { color: var(--ink) !important; font-weight: 500; }
+.todo { background: #FFF3B0; color: #5A4500; padding: 1px 6px; border-radius: 4px; border: 1px dashed #C9A400; font-size: 13px; }
+@media (max-width: 640px) { .drops { padding: 16px; } .drops__grid { grid-template-columns: 1fr; } }
+.cs-win .bg-stickypink, .cs-win .bg-stickypink * { color: #fff !important; }
+.cs-win div.bg-slate-900.text-white .bg-stickypink, .cs-win div.bg-slate-900.text-white .bg-stickypink * { color: #fff !important; }
+html body .bg-stickypink.text-slate-950, html body .bg-stickypink.text-slate-950 > span, html body .cs-win div.bg-slate-900.text-white .bg-stickypink > span { color: #fff !important; }
