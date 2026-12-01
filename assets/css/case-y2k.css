@@ -350,3 +350,5 @@ footer#contact a.bg-stickypink,
 .cs-win .bg-stickypink, .cs-win .bg-stickypink * { color: #fff !important; }
 .cs-win div.bg-slate-900.text-white .bg-stickypink, .cs-win div.bg-slate-900.text-white .bg-stickypink * { color: #fff !important; }
 html body .bg-stickypink.text-slate-950, html body .bg-stickypink.text-slate-950 > span, html body .cs-win div.bg-slate-900.text-white .bg-stickypink > span { color: #fff !important; }
+
+.drop img.drop__img--dark { object-fit: contain; object-position: center; background: #0B0B0E; filter: none; }

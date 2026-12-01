@@ -58,7 +58,7 @@
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/styles.css?v=7.3">
-    <link rel="stylesheet" href="../assets/css/case-y2k.css?v=2.0">
+    <link rel="stylesheet" href="../assets/css/case-y2k.css?v=2.1">
 </head>
 <body class="bg-cream dark:bg-darkBg text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-stickypink selection:text-white">
 
@@ -587,34 +587,22 @@
             <div class="drops">
                 <span class="drops__kicker">LEFT ON PAPER</span>
                 <h3>Ideas that didn't make it</h3>
-                <p class="drops__intro">Not every direction made it into the final design. These are a few of the screens and layouts we explored, and what replaced them.</p>
+                <p class="drops__intro">Not every direction made it into the final design. These are two full iterations we designed and tested before the final, and what we learned from each.</p>
                 <div class="drops__grid">
                 <figure class="drop">
-                    <img src="../assets/images/drop-kanban.webp" alt="Early exploration: pipeline as a kanban board" loading="lazy" class="zoomable">
+                    <img src="../assets/images/drop-iter1.webp" alt="Iteration 1: dark job management screens with a linear progress tracker" loading="lazy" class="zoomable drop__img--dark">
                     <figcaption>
-                        <p class="drop__what">A kanban board for the candidate pipeline, with a column per stage.</p>
-                        <p><b>What we did instead:</b> Stage tabs (Sourced, Shortlisted, Contacted, Responded, Screened) above a single candidate list.</p>
+                        <p class="drop__what"><b>Iteration 1:</b> a dark interface built around linear progress indicators, so recruiters could always see which stage they were in, how many steps were left and what to do at each one.</p>
+                        <p><b>Why it didn't make it:</b> It turned out too dense, visually and in information. The labels and state indicators buried the main action, and the progress tracker competed with the agent chat, so it wasn't clear which one was the source of truth. It felt more like documenting the workflow than helping with it.</p>
+                        <p><b>What we did instead:</b> A simpler pipeline: stage tabs above one candidate list, with the conversation hub as the one place to act.</p>
                     </figcaption>
                 </figure>
                 <figure class="drop">
-                    <img src="../assets/images/drop-dark.webp" alt="Early exploration: dark job management table" loading="lazy" class="zoomable">
+                    <img src="../assets/images/drop-iter2.webp" alt="Iteration 2: an open canvas with job cards, a candidate pool and outreach nodes" loading="lazy" class="zoomable drop__img--dark">
                     <figcaption>
-                        <p class="drop__what">A dark interface with a dense job management table.</p>
-                        <p><b>What we did instead:</b> A light interface for the dashboard and every core screen.</p>
-                    </figcaption>
-                </figure>
-                <figure class="drop">
-                    <img src="../assets/images/drop-earnings.webp" alt="Early exploration: dashboard centred on commission earnings" loading="lazy" class="zoomable">
-                    <figcaption>
-                        <p class="drop__what">A dashboard led by commission earnings and a revenue chart.</p>
-                        <p><b>What we did instead:</b> A dashboard led by active jobs, total candidates, today's interviews and success rate.</p>
-                    </figcaption>
-                </figure>
-                <figure class="drop">
-                    <img src="../assets/images/drop-input.webp" alt="Early exploration: inline job requirement fields" loading="lazy" class="zoomable">
-                    <figcaption>
-                        <p class="drop__what">Adding job requirements one field at a time, with two inline layouts compared.</p>
-                        <p><b>What we did instead:</b> The conversational JD builder, where recruiters paste a brief or describe the role.</p>
+                        <p class="drop__what"><b>Iteration 2:</b> an open canvas, inspired by Vizcom's workbench and Figma's editing, where anyone on the team could see workflow states in real time and change them without approval steps.</p>
+                        <p><b>Why it didn't make it:</b> It assumed a level of design-tool literacy that recruiting doesn't need. Recruiters would have had to learn layers, controls and states just to move candidates through a pipeline. The shared editing also made it unclear who changed what, and what was final.</p>
+                        <p><b>What we did instead:</b> A structured dashboard and pipeline that follow the recruiter's actual job: moving candidates forward stage by stage.</p>
                     </figcaption>
                 </figure>
                 <figure class="drop">
