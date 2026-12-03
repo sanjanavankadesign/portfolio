@@ -88,4 +88,38 @@
     ['work', 'process', 'about', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     const desk = document.getElementById('top');
     new IntersectionObserver(([en]) => { if (en.isIntersecting) tabs.forEach((t) => t.classList.remove('is-active')); }, { threshold: 0.5 }).observe(desk);
+
+    // ---------- Stickers: Windows-style pop-ups ----------
+    const stickerBox = document.querySelector('.stickers');
+    const about = document.querySelector('.w-about');
+    if (stickerBox) {
+        const items = [...stickerBox.querySelectorAll('.stk')];
+        // keep each pop-up on screen: flip below near the top, nudge sideways near the edges
+        const placeTip = (el) => {
+            const r = el.getBoundingClientRect(), tip = el.querySelector('.tip');
+            const mid = r.left + r.width / 2, half = tip.offsetWidth / 2 + 12, vw = document.documentElement.clientWidth;
+            el.classList.toggle('tip-below', r.top < tip.offsetHeight + 24);
+            el.style.setProperty('--tx', Math.round(Math.min(0, vw - mid - half) + Math.max(0, half - mid)) + 'px');
+        };
+        items.forEach((el) => ['pointerenter', 'focusin'].forEach((ev) => el.addEventListener(ev, () => placeTip(el))));
+
+        // tap / click to pin a balloon open (touch screens), Escape or outside click closes
+        items.forEach((el) => el.querySelector('.stk__btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = !el.classList.contains('is-open');
+            items.forEach((o) => o.classList.remove('is-open'));
+            el.classList.toggle('is-open', open);
+        }));
+        document.addEventListener('click', (e) => { if (!e.target.closest('.stk')) items.forEach((o) => o.classList.remove('is-open')); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') items.forEach((o) => o.classList.remove('is-open')); });
+
+        // About window minimize / restore from the taskbar
+        const minBtn = about && about.querySelector('.tb__min');
+        const restore = document.getElementById('about-restore');
+        if (minBtn && restore) {
+            minBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+            minBtn.addEventListener('click', () => { about.classList.add('is-min'); restore.hidden = false; restore.focus(); });
+            restore.addEventListener('click', () => { about.classList.remove('is-min'); restore.hidden = true; minBtn.focus(); });
+        }
+    }
 })();

@@ -389,7 +389,7 @@ body {
 
 /* Centered 3D logo; About window tucked bottom-left so it doesn't cover it */
 @media (min-width: 901px) {
-    .logo3d { left: 50%; top: 45%; }
+    .logo3d { left: 50%; top: 45%; width: min(820px, 45vw); }
     .w-about { left: 136px; top: auto; bottom: 64px; }
 }
 
@@ -413,3 +413,84 @@ body {
 }
 @media (min-width: 1101px) { .w-about { width: 490px; } }
 .w-about__btns .b98 { padding: 12px 14px; }
+
+/* ==========================================================================
+   Stickers: resume (white die-cuts) + interests (3D, holographic edge).
+   Scattered on desktop, piled like a laptop lid on phones (--x --y --pw --r). Places are set inline.
+   ========================================================================== */
+.stickers {
+    --desk: clamp(720px, 100vh, 1000px);
+    --u: clamp(.64px, min(100vw / 1440, var(--desk) / 900), 1.3px); /* 1 sticker unit = 1px on a 1440x900 screen */
+    position: absolute; z-index: 2; inset: 0; pointer-events: none;
+}
+/* desktop: scattered around the logo (--dx --dy centre, --dw width, --dr tilt) */
+.stk { --w: calc(var(--dw) * var(--u)); --tilt: var(--dr); position: absolute; left: var(--dx); top: var(--dy); width: var(--w); z-index: var(--z); translate: -50% -50%; }
+/* never over the icons or under the About window, however narrow the screen */
+.stk[data-stk="layr"], .stk[data-stk="cat"] { left: max(var(--dx), calc(122px + var(--w) / 2)); }
+.stk[data-stk="dj"] { left: max(var(--dx), calc(var(--about-r) + 90px + var(--w) / 2)); }
+/* tucked under the About window: drag or minimise it to find them (it is anchored in px, so these are too) */
+.stickers { --about-r: 626px; }
+.stk[data-stk="tabletennis"] { left: calc(var(--about-r) - 150px); top: calc(var(--desk) - 262px); }
+.stk[data-stk="tabs"] { left: 300px; top: calc(var(--desk) - 206px); }
+.stk[data-stk="stones"] { left: var(--about-r); top: calc(var(--desk) - 152px); }
+.stk[data-stk="stones"] .tip { left: calc(50% + 148px); } /* opens beside the window, not behind it */
+.stickers:has(.stk__btn:focus-visible) { z-index: 40; } /* keyboard users can reach the hidden ones */
+@media (max-width: 1100px) { .stickers { --about-r: 536px; } }
+
+/* the rotation sits on the button, so the pop-up stays upright */
+.stk__btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; transform: rotate(var(--tilt)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.3); }
+/* only the sticker's outline reacts, not its transparent corners */
+.stk__btn::after { content: ""; position: absolute; inset: 0; clip-path: var(--hit); pointer-events: auto; }
+.stk__btn img { width: 100%; height: auto; user-select: none; filter: drop-shadow(0 1px 1px rgba(40, 15, 60, .35)) drop-shadow(0 3px 5px rgba(50, 15, 70, .22)); transition: filter .2s; }
+.stk:hover, .stk:focus-within, .stk.is-open { z-index: 30; }
+.stk:hover .stk__btn, .stk:focus-within .stk__btn, .stk.is-open .stk__btn { transform: rotate(calc(var(--tilt) * .35)) scale(1.07); }
+.stk:hover img, .stk.is-open img { filter: drop-shadow(0 2px 2px rgba(40, 15, 60, .3)) drop-shadow(0 14px 18px rgba(50, 15, 70, .38)); }
+.stk__btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .stk__btn, .stk__btn img { transition: none; } }
+
+/* Windows-style balloon */
+.tip {
+    position: absolute; left: 50%; bottom: calc(100% + 10px); width: 260px; transform: translateX(calc(-50% + var(--tx, 0px))) translateY(4px);
+    background: #fff; border-radius: 8px; text-align: left;
+    box-shadow: 0 0 0 1px rgba(110, 90, 140, .55), 0 10px 24px -6px rgba(40, 15, 60, .35);
+    opacity: 0; visibility: hidden; transition: opacity .12s ease, transform .12s ease, visibility 0s .12s; pointer-events: none;
+}
+.stk.tip-below .tip { bottom: auto; top: calc(100% + 10px); }
+.stk:hover .tip, .stk:focus-within .tip, .stk.is-open .tip { opacity: 1; visibility: visible; transform: translateX(calc(-50% + var(--tx, 0px))) translateY(0); transition-delay: 0s; pointer-events: auto; }
+.tip__bar {
+    display: flex; align-items: center; gap: 8px; padding: 6px 10px; font: 400 11px var(--font-ui); color: #2A1D38;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, .35) 50%, rgba(255, 255, 255, 0) 51%), linear-gradient(180deg, #E2D6F6, #CEC0EA);
+    border-bottom: 1px solid rgba(110, 90, 140, .45); border-radius: 8px 8px 0 0;
+}
+.tip__bar::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--gem); flex: none; }
+.tip__body { padding: 10px 12px 12px; display: grid; gap: 6px; }
+.tip__body b { font: 600 12px var(--font-mono); color: #B01F72; letter-spacing: .01em; }
+.tip__body p { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.tip__body a { font: 600 12px var(--font-mono); color: var(--ink); text-decoration: underline; text-decoration-color: rgba(194, 37, 127, .5); text-underline-offset: 3px; }
+.tip__body a:hover { color: var(--pink); }
+/* the hover bridge so the pointer can travel into the balloon */
+.tip::after { content: ""; position: absolute; left: 20%; right: 20%; height: 44px; top: 100%; }
+.stk.tip-below .tip::after { top: auto; bottom: 100%; }
+
+/* About window: minimize + YouTube link */
+.tb__min { width: 15px; height: 15px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; font: 700 10px/15px var(--font-mono); color: #4A3F5C;
+    background: radial-gradient(circle at 50% 28%, #fff 0 18%, transparent 46%), radial-gradient(circle at 50% 70%, #ECE7F6, #B7AECD);
+    box-shadow: 0 0 0 1px rgba(100, 80, 130, .55), 0 1px 1px rgba(0, 0, 0, .12); }
+.tb__min:hover { filter: brightness(1.08); }
+.w-about.is-min { display: none; }
+.ttab--restore { border: 0; cursor: pointer; background: #fff; box-shadow: inset 0 0 0 1px var(--edge); }
+.ttab--restore[hidden] { display: none; }
+.w-about__yt { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font: 600 12px var(--font-mono); color: var(--ink); text-decoration: underline; text-decoration-color: rgba(194, 37, 127, .45); text-underline-offset: 3px; }
+.w-about__yt svg { width: 18px; height: 18px; }
+.w-about__yt:hover { color: var(--pink); }
+
+@media (max-width: 900px) {
+    .stickers { --bw: min(100%, 440px); position: relative; inset: auto; order: 3; width: var(--bw); height: auto; aspect-ratio: 1 / 1.8; margin: 8px auto 24px; }
+    .stk[data-stk] { --tilt: var(--r); left: var(--x); top: var(--y); width: var(--pw); translate: none; }
+    .desk:has(.stk.is-open) { z-index: 50; }
+    .tip, .stk:hover .tip, .stk:focus-within .tip { display: none; }
+    .stk.is-open .tip { display: block; position: fixed; left: 16px; right: 16px; bottom: 58px; top: auto; width: auto; transform: none; }
+    .tb__min { display: none; }
+}
+/* hidden pop-ups near the edge must not widen the page */
+.desk { overflow-x: clip; }
