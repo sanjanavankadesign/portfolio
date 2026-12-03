@@ -352,3 +352,12 @@ footer#contact a.bg-stickypink,
 html body .bg-stickypink.text-slate-950, html body .bg-stickypink.text-slate-950 > span, html body .cs-win div.bg-slate-900.text-white .bg-stickypink > span { color: #fff !important; }
 
 .drop img.drop__img--dark { object-fit: contain; object-position: center; background: #0B0B0E; filter: none; }
+
+/* Opening line under the case study title */
+.cs-lead { margin: 0 0 28px; padding-left: 18px; border-left: 4px solid #C2257F; }
+.cs-lead p { font: 400 16px/1.6 'Geist', sans-serif; color: var(--ink-soft); max-width: 56ch; }
+.cs-lead .cs-lead__line { font: 700 26px/1.2 'Geist', sans-serif; letter-spacing: -.03em; color: var(--ink); margin-bottom: 8px; text-wrap: balance; }
+.cs-lead__line span { color: #A51C6C; }
+@media (max-width: 560px) { .cs-lead .cs-lead__line { font-size: 22px; } }
+/* active contents tab: deep enough for white text */
+.cs-win > .sticky a.active { background: linear-gradient(180deg, #CC2F86, #A51C6C) !important; }
